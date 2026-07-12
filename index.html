@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distanță Pizza Buna</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:transparent}
+.badge{font-size:13px;color:#6b4f43;text-align:center;padding:10px 14px;background:#fffaf5;border-radius:999px;border:1px solid #f1d3bd;display:inline-block;width:auto;max-width:100%}
+.badge.loading{background:#fffaf5;border-color:#f1d3bd;color:#6b4f43}
+.badge.success{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.badge.fail{background:#fffbeb;border-color:#fde68a;color:#92400e}
+a{color:#c62828;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="badge" id="badge">📍 Se verifică locația...</div>
+<script>
+(function(){
+var b=document.getElementById('badge');
+var latR=44.457287,lngR=26.100705;
+function dr(x){return x*Math.PI/180}
+function dk(a,b,c,d){var R=6371,dl=dr(c-a),d2=dr(d-b);var x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(dr(a))*Math.cos(dr(c))*Math.sin(d2/2)*Math.sin(d2/2);return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function show(km){
+  var min=Math.round(km/30*60+3);
+  b.innerHTML='🚗 Ești la ~'+(km<1?'mai puțin de 1 km':(Math.round(km*10)/10+' km'))+' de restaurant (~'+min+' min)';
+  b.className='badge success';
+}
+navigator.geolocation.getCurrentPosition(function(p){
+  show(dk(p.coords.latitude,p.coords.longitude,latR,lngR));
+},function(){
+  b.innerHTML='📍 <a href="https://www.google.com/maps/dir//Calea+Floreasca+56,+Bucure%C8%99ti/" target="_blank" rel="noopener">Deschide Google Maps</a> pentru indicații';
+  b.className='badge fail';
+},{enableHighAccuracy:false,timeout:8000});
+})();
+</script>
+</body>
+</html>
